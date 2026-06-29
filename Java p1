@@ -1,0 +1,83 @@
+import java.util.*;
+abstract class VehicleService{
+    String customerName;
+    String vehicleNumber;
+    String serviceType;
+    String type;
+   
+    VehicleService(String cName,String vehNum,String serType,String type){
+        this.customerName=cName;
+        this.vehicleNumber=vehNum;
+        this.serviceType=serType;
+        this.type=type;
+       
+    }
+   
+    void displayServiceDetails(){
+        System.out.println("Customer Name: "+customerName);
+        System.out.println("Vehicle Number: "+vehicleNumber);
+        System.out.println("Service Type: "+serviceType);
+        System.out.println("Vehicle Type: "+type);
+    }
+   
+    abstract double calculateServiceCharge();
+   
+}
+
+class CarService extends VehicleService{
+    double sparePartsCost;
+    String type;
+   
+    CarService(String cName,String vehNum,String serType,String type,double spcost){
+       super(cName,vehNum,serType,type);
+       this.sparePartsCost=spcost;
+       
+    }
+    double calculateServiceCharge(){
+         double serviceCharge=2000+sparePartsCost;
+          return serviceCharge;
+    }
+    void display(){
+                         System.out.println(" Spare Parts: "+sparePartsCost);
+
+                 System.out.println("Total Service Charge: "+calculateServiceCharge());
+                    System.out.println("_______________________________________");
+
+
+    }
+}
+
+class BikeService extends VehicleService{
+    double sparePartsCost;
+   
+    BikeService(String cName,String vehNum,String serType,String type,double spc){
+        super(cName, vehNum, serType,type);
+        this.sparePartsCost=spc;
+    }
+   
+    double calculateServiceCharge(){
+        double serviceCharge=800+sparePartsCost;
+        return serviceCharge;
+    }
+    void display(){
+                         System.out.println("Spare Parts: "+sparePartsCost);
+
+                 System.out.println("Total Service Charge: "+calculateServiceCharge());
+                 System.out.println("_______________________________________");
+
+    }
+   
+}
+
+class Main{
+    public static void main (String[] args) {
+        VehicleService service1=new CarService("Arun","TN07CM2026","General Service","Car",3500.0);
+        VehicleService service2=new BikeService("Priya","TN28hg5686","Oil Service","Bike",1200.0);
+        CarService s1=(CarService)service1;
+         s1.displayServiceDetails();
+         s1.display();
+         BikeService s2=(BikeService)service2;
+         s2.displayServiceDetails();
+         s2.display();
+    }
+}
